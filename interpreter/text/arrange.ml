@@ -75,6 +75,7 @@ let reftype t =
   | (Null, StructHT) -> "structref"
   | (Null, ArrayHT) -> "arrayref"
   | (Null, FuncHT) -> "funcref"
+  | (Null, MemHT) -> "memref"
   | (Null, ExnHT) -> "exnref"
   | t -> string_of_reftype t
 
@@ -546,6 +547,7 @@ let rec instr e =
     | DataDrop x -> "data.drop " ^ idx x, []
     | RefNull t -> "ref.null", [Atom (heaptype t)]
     | RefFunc x -> "ref.func " ^ idx x, []
+    | RefMemory x -> "ref.memory " ^ idx x, []
     | RefIsNull -> "ref.is_null", []
     | RefAsNonNull -> "ref.as_non_null", []
     | RefTest t -> "ref.test", [Atom (reftype t)]

@@ -199,6 +199,7 @@ Reference Instructions
 
 .. _text-ref.null:
 .. _text-ref.func:
+.. _text-ref.memory:
 .. _text-ref.is_null:
 .. _text-ref.as_non_null:
 .. _text-ref.test:

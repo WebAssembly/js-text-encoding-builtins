@@ -292,7 +292,7 @@ INSTRUCTIONS = [
     Instruction(3.0, r'\REFASNONNULL', r'\hex{D4}', r'[(\REF~\NULL~\X{ht})] \to [(\REF~\X{ht})]', r'valid-ref.as_non_null', r'exec-ref.as_non_null'),
     Instruction(3.0, r'\BRONNULL~l', r'\hex{D5}', r'[t^\ast~(\REF~\NULL~\X{ht})] \to [t^\ast~(\REF~\X{ht})]', r'valid-br_on_null', r'exec-br_on_null'),
     Instruction(3.0, r'\BRONNONNULL~l', r'\hex{D6}', r'[t^\ast~(\REF~\NULL~\X{ht})] \to [t^\ast]', r'valid-br_on_non_null', r'exec-br_on_non_null'),
-    Instruction(0.0, None, r'\hex{D7}'),
+    Instruction(3.0, r'\REFMEMORY~x', r'\hex{D7}', r'[] \to [(\REF~\MEMT)]', r'valid-ref.memory', r'exec-ref.memory'),
     Instruction(0.0, None, r'\hex{D8}'),
     Instruction(0.0, None, r'\hex{D9}'),
     Instruction(0.0, None, r'\hex{DA}'),

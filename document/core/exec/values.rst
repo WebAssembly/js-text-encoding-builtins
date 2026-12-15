@@ -95,6 +95,16 @@ $${rule-prose: Ref_ok/func}
 $${rule: Ref_ok/func}
 
 
+.. _valid-ref.mem:
+
+Memory References
+.................
+
+$${rule-prose: Ref_ok/mem}
+
+$${rule: Ref_ok/mem}
+
+
 Host References
 ...............
 

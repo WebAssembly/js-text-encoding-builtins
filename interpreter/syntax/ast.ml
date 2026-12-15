@@ -218,6 +218,7 @@ and instr' =
   | DataDrop of dataidx                  (* drop passive data segment *)
   | RefNull of heaptype                  (* null reference *)
   | RefFunc of funcidx                   (* function reference *)
+  | RefMemory of memoryidx               (* memory reference *)
   | RefIsNull                            (* type test *)
   | RefAsNonNull                         (* type cast *)
   | RefTest of reftype                   (* type test *)

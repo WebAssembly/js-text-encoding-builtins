@@ -140,6 +140,7 @@ grammar Binstr/ref : instr = ...
   | 0xD0 ht:Bheaptype => REF.NULL ht
   | 0xD1 => REF.IS_NULL
   | 0xD2 x:Bfuncidx => REF.FUNC x
+  | 0xD7 x:Bmemidx => REF.MEMORY x
   | 0xD3 => REF.EQ
   | 0xD4 => REF.AS_NON_NULL
   | 0xFB 20:Bu32 ht:Bheaptype => REF.TEST (REF ht)

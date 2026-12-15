@@ -164,6 +164,8 @@ and al_to_heaptype: value -> heaptype = function
     | "ARRAY" -> ArrayHT
     | "FUNC" | "FUNCREF" -> FuncHT
     | "NOFUNC" -> NoFuncHT
+    | "MEM" | "MEMREF" -> MemHT
+    | "NOMEM" -> NoMemHT
     | "EXN" | "EXNREF" -> ExnHT
     | "NOEXN" -> NoExnHT
     | "EXTERN" | "EXTERNREF" -> ExternHT
@@ -759,6 +761,7 @@ and al_to_instr': value -> Ast.instr' = function
   | CaseV ("VREPLACE_LANE", vop) -> VecReplace (al_to_vreplaceop vop)
   | CaseV ("REF.IS_NULL", []) -> RefIsNull
   | CaseV ("REF.FUNC", [ idx ]) -> RefFunc (al_to_idx idx)
+  | CaseV ("REF.MEMORY", [ idx ]) -> RefMemory (al_to_idx idx)
   | CaseV ("SELECT", []) when !version = 1 -> Select None
   | CaseV ("SELECT", [ vtl_opt ]) -> Select (al_to_opt (al_to_list al_to_valtype) vtl_opt)
   | CaseV ("LOCAL.GET", [ idx ]) -> LocalGet (al_to_idx idx)
@@ -1031,6 +1034,10 @@ and al_to_ref: value -> ref_ = function
     let func_insts = Ds.Store.access "FUNCS" in
     let func = addr |> al_to_nat |> listv_nth func_insts |> al_to_funcinst in
     Instance.FuncRef func
+  | CaseV ("REF.MEM_ADDR", [ addr ]) ->
+    let mem_insts = Ds.Store.access "MEMS" in
+    let mt = addr |> al_to_nat |> listv_nth mem_insts |> strv_access "TYPE" |> al_to_memorytype in
+    Instance.MemRef (Memory.alloc mt)
   | CaseV ("REF.HOST_ADDR", [ i32 ]) -> Script.HostRef (al_to_nat32 i32)
   | CaseV ("REF.EXTERN", [ r ]) -> Extern.ExternRef (al_to_ref r)
   | v -> error_value "ref" v
@@ -1778,6 +1785,7 @@ let rec al_of_instr instr =
   | VecReplace vop -> CaseV ("VREPLACE_LANE", al_of_vreplaceop vop)
   | RefIsNull -> nullary "REF.IS_NULL"
   | RefFunc idx -> CaseV ("REF.FUNC", [ al_of_idx idx ])
+  | RefMemory idx -> CaseV ("REF.MEMORY", [ al_of_idx idx ])
   | Select vtl_opt when !version = 1 -> assert (vtl_opt = None); nullary "SELECT"
   | Select vtl_opt -> CaseV ("SELECT", [ al_of_opt (al_of_list al_of_valtype) vtl_opt ])
   | LocalGet idx -> CaseV ("LOCAL.GET", [ al_of_idx idx ])

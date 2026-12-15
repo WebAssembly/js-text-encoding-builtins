@@ -80,6 +80,7 @@ and heaptype = function
   | AnyHT | NoneHT | EqHT
   | I31HT | StructHT | ArrayHT -> empty
   | FuncHT | NoFuncHT -> empty
+  | MemHT | NoMemHT -> empty
   | ExnHT | NoExnHT -> empty
   | ExternHT | NoExternHT -> empty
   | UseHT x -> typeuse x
@@ -169,6 +170,7 @@ let rec instr (e : instr) =
   | RefEq -> empty
   | RefNull t -> heaptype t
   | RefFunc x -> funcs (idx x)
+  | RefMemory x -> memories (idx x)
   | RefI31 | I31Get _ -> empty
   | StructNew (x, _) | ArrayNew (x, _) | ArrayNewFixed (x, _) -> types (idx x)
   | ArrayNewElem (x, y) -> types (idx x) ++ elems (idx y)

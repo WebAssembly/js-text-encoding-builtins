@@ -25,6 +25,7 @@ and top_of_typeuse c = function
 and top_of_heaptype c = function
   | AnyHT | NoneHT | EqHT | StructHT | ArrayHT | I31HT -> AnyHT
   | FuncHT | NoFuncHT -> FuncHT
+  | MemHT | NoMemHT -> MemHT
   | ExnHT | NoExnHT -> ExnHT
   | ExternHT | NoExternHT -> ExternHT
   | UseHT ut -> top_of_typeuse c ut
@@ -47,6 +48,7 @@ and bot_of_typeuse c = function
 and bot_of_heaptype c = function
   | AnyHT | NoneHT | EqHT | StructHT | ArrayHT | I31HT -> NoneHT
   | FuncHT | NoFuncHT -> NoFuncHT
+  | MemHT | NoMemHT -> NoMemHT
   | ExnHT | NoExnHT -> NoExnHT
   | ExternHT | NoExternHT -> NoExternHT
   | UseHT ut -> bot_of_typeuse c ut
@@ -85,6 +87,7 @@ let rec match_heaptype c t1 t2 =
   | ArrayHT, EqHT -> true
   | NoneHT, t when t <> BotHT -> match_heaptype c t AnyHT
   | NoFuncHT, t when t <> BotHT -> match_heaptype c t FuncHT
+  | NoMemHT, t when t <> BotHT -> match_heaptype c t MemHT
   | NoExnHT, t when t <> BotHT -> match_heaptype c t ExnHT
   | NoExternHT, t when t <> BotHT -> match_heaptype c t ExternHT
   | UseHT (Idx x1), _ -> match_heaptype c (UseHT (Def (lookup c x1))) t2

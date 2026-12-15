@@ -50,6 +50,10 @@ rule Ref_ok/func:
   s |- REF.FUNC_ADDR a : (REF dt)
   -- if s.FUNCS[a].TYPE = dt
 
+rule Ref_ok/mem:
+  s |- REF.MEM_ADDR a : (REF MEM)
+  -- if s.MEMS[a] = mi
+
 rule Ref_ok/exn:
   s |- REF.EXN_ADDR a : (REF EXN)
   -- if s.EXNS[a] = exn

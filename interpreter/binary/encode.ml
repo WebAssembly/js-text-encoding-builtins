@@ -127,6 +127,8 @@ struct
     | NoneHT -> s7 (-0x0f)
     | FuncHT -> s7 (-0x10)
     | NoFuncHT -> s7 (-0x0d)
+    | MemHT -> s7 (-0x19)
+    | NoMemHT -> s7 (-0x0a)
     | ExnHT -> s7 (-0x17)
     | NoExnHT -> s7 (-0x0c)
     | ExternHT -> s7 (-0x11)
@@ -143,6 +145,8 @@ struct
     | (Null, NoneHT) -> s7 (-0x0f)
     | (Null, FuncHT) -> s7 (-0x10)
     | (Null, NoFuncHT) -> s7 (-0x0d)
+    | (Null, MemHT) -> s7 (-0x19)
+    | (Null, NoMemHT) -> s7 (-0x0a)
     | (Null, ExnHT) -> s7 (-0x17)
     | (Null, NoExnHT) -> s7 (-0x0c)
     | (Null, ExternHT) -> s7 (-0x11)
@@ -413,6 +417,7 @@ struct
 
     | RefNull t -> op 0xd0; heaptype t
     | RefFunc x -> op 0xd2; idx x
+    | RefMemory x -> op 0xd7; idx x
 
     | RefEq -> op 0xd3
 

@@ -17,7 +17,7 @@ and numtype = I32T | I64T | F32T | F64T
 and vectype = V128T
 and heaptype =
   | AnyHT | NoneHT | EqHT | I31HT | StructHT | ArrayHT
-  | FuncHT | NoFuncHT | ExnHT | NoExnHT | ExternHT | NoExternHT
+  | FuncHT | NoFuncHT | MemHT | NoMemHT | ExnHT | NoExnHT | ExternHT | NoExternHT
   | UseHT of typeuse | BotHT
 and reftype = null * heaptype
 and valtype = NumT of numtype | VecT of vectype | RefT of reftype | BotT
@@ -168,6 +168,8 @@ and subst_heaptype s = function
   | ArrayHT -> ArrayHT
   | FuncHT -> FuncHT
   | NoFuncHT -> NoFuncHT
+  | MemHT -> MemHT
+  | NoMemHT -> NoMemHT
   | ExnHT -> ExnHT
   | NoExnHT -> NoExnHT
   | ExternHT -> ExternHT
@@ -339,6 +341,8 @@ and string_of_heaptype = function
   | ArrayHT -> "array"
   | FuncHT -> "func"
   | NoFuncHT -> "nofunc"
+  | MemHT -> "mem"
+  | NoMemHT -> "nomem"
   | ExnHT -> "exn"
   | NoExnHT -> "noexn"
   | ExternHT -> "extern"

@@ -119,6 +119,7 @@ let check_heaptype (c : context) (t : heaptype) at =
   match t with
   | AnyHT | NoneHT | EqHT | I31HT | StructHT | ArrayHT
   | FuncHT | NoFuncHT
+  | MemHT | NoMemHT
   | ExnHT | NoExnHT
   | ExternHT | NoExternHT -> ()
   | UseHT ut -> check_typeuse c ut at
@@ -717,6 +718,10 @@ let rec check_instr (c : context) (e : instr) (s : infer_resulttype) : infer_ins
     let dt = func c x in
     refer_func c x;
     [] --> [RefT (NoNull, UseHT (Def dt))], []
+
+  | RefMemory x ->
+    let _mt = memory c x in
+    [] --> [RefT (NoNull, MemHT)], []
 
   | RefIsNull ->
     let (_nul, ht) = peek_ref 0 s e.at in

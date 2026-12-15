@@ -14,6 +14,7 @@ grammar Bvectype : vectype =
   | 0x7B => V128
 
 grammar Babsheaptype : heaptype =
+  | 0x67 => MEM
   | 0x69 => EXN
   | 0x6A => ARRAY
   | 0x6B => STRUCT
@@ -26,6 +27,7 @@ grammar Babsheaptype : heaptype =
   | 0x72 => NOEXTERN
   | 0x73 => NOFUNC
   | 0x74 => NOEXN
+  | 0x76 => NOMEM
 
 grammar Bheaptype : heaptype =
   | ht:Babsheaptype => ht

@@ -76,6 +76,11 @@ rule Heaptype_sub/nofunc:
   -- Heaptype_sub: C |- heaptype <: FUNC
   -- if heaptype =/= BOT
 
+rule Heaptype_sub/nomem:
+  C |- NOMEM <: heaptype
+  -- Heaptype_sub: C |- heaptype <: MEM
+  -- if heaptype =/= BOT
+
 rule Heaptype_sub/noexn:
   C |- NOEXN <: heaptype
   -- Heaptype_sub: C |- heaptype <: EXN

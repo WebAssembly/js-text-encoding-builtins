@@ -628,6 +628,9 @@ rule Step_read/ref.null:
 rule Step_read/ref.func:
   z; (REF.FUNC x)  ~>  (REF.FUNC_ADDR $moduleinst(z).FUNCS[x])
 
+rule Step_read/ref.memory:
+  z; (REF.MEMORY x)  ~>  (REF.MEM_ADDR $moduleinst(z).MEMS[x])
+
 rule Step_pure/ref.i31:
   (CONST I32 i) REF.I31  ~>  (REF.I31_NUM $wrap__(32, 31, i))
 

@@ -154,6 +154,7 @@ Generic :ref:`reference instructions <syntax-instr-ref>` are represented by sing
 
 .. _binary-ref.null:
 .. _binary-ref.func:
+.. _binary-ref.memory:
 .. _binary-ref.is_null:
 .. _binary-ref.as_non_null:
 .. _binary-ref.test:

@@ -126,6 +126,7 @@ urlPrefix: https://webassembly.github.io/spec/core/; spec: WebAssembly; type: df
         text: ref.array
         text: ref.struct
         text: ref.func
+        text: ref.mem
         text: ref.host
         text: ref.extern
         text: ref.exn
@@ -198,12 +199,14 @@ urlPrefix: https://webassembly.github.io/spec/core/; spec: WebAssembly; type: df
     url: syntax/types.html#syntax-reftype
         text: reftype
         text: funcref
+        text: memref
         text: exnref
         text: externref
         text: ref
     url: syntax/types.html#heap-types; for: heap-type
         text: extern
         text: func
+        text: mem
         text: i31
         text: any
     url: syntax/values.html#syntax-float
@@ -989,6 +992,7 @@ Immediately after a WebAssembly [=memory.grow=] |x| instruction executes, perfor
 enum TableKind {
   "externref",
   "anyfunc",
+  "memref",
   // Note: More values may be added in future iterations,
   // e.g., typed function references, typed GC references
 };
@@ -1125,6 +1129,7 @@ enum ValueType {
   "v128",
   "externref",
   "anyfunc",
+  "memref",
 };
 </pre>
 
@@ -1176,6 +1181,7 @@ which can be simultaneously referenced by multiple {{Instance}} objects. Each
     1. If |s| equals "f64", return [=f64=].
     1. If |s| equals "v128", return [=v128=].
     1. If |s| equals "anyfunc", return [=funcref=].
+    1. If |s| equals "memref", return [=memref=].
     1. If |s| equals "externref", return [=externref=].
     1. Assert: This step is not reached.
 </div>
@@ -1398,6 +1404,7 @@ The algorithm <dfn>ToJSValue</dfn>(|w|) coerces a [=WebAssembly value=] to a Jav
 1. If |w| is of the form [=ref.struct=] |structaddr|, return the result of creating [=a new Exported GC Object=] from |structaddr| and "struct".
 1. If |w| is of the form [=ref.array=] |arrayaddr|, return the result of creating [=a new Exported GC Object=] from |arrayaddr| and "array".
 1. If |w| is of the form [=ref.func=] |funcaddr|, return the result of creating [=a new Exported Function=] from |funcaddr|.
+1. If |w| is of the form [=ref.mem=] |memaddr|, return [=create a memory object|a new Memory object=] created from |memaddr|.
 1. If |w| is of the form [=ref.host=] |hostaddr|, return the result of [=retrieving a host value=] from |hostaddr|.
 1. If |w| is of the form [=ref.extern=] |ref|, return [=ToJSValue=](|ref|).
 
@@ -1453,6 +1460,9 @@ The algorithm <dfn>ToWebAssemblyValue</dfn>(|v|, |type|) coerces a JavaScript va
     1. Else if |v| is an [=Exported Function=] and [=match_valtype=](|type|, [=ref=] |null| [=heap-type/func=]),
         1. Let |funcaddr| be the value of |v|'s \[[FunctionAddress]] internal slot.
         1. Let |r| be [=ref.func=] |funcaddr|.
+    1. Else if |v| is a {{Memory}} object and [=match_valtype=](|type|, [=ref=] |null| [=heap-type/mem=]),
+        1. Let |memaddr| be the value of |v|'s \[[Memory]] internal slot.
+        1. Let |r| be [=ref.mem=] |memaddr|.
     1. Else if |v| [=is a Number=] and |v| is equal to [=?=] [$ToInt32$](|v|) and [=ℝ=](|v|) < 2<sup>30</sup> and [=ℝ=](|v|) ⩾ -2<sup>30</sup>,
         1. Let |i31| be [=?=] [$ToInt32$](|v|).
         1. Let |u31| be the unsigned integer such that |i31| is [=signed_31=](|u31|).

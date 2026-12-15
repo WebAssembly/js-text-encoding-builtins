@@ -316,6 +316,10 @@ syntax instr/func hint(desc "function reference instruction") = ...
   | REF.FUNC funcidx
   | ...
 
+syntax instr/memref hint(desc "memory reference instruction") = ...
+  | REF.MEMORY memidx
+  | ...
+
 syntax instr/i31 hint(desc "scalar reference instruction") = ...
   | REF.I31
   | I31.GET sx                      hint(show I31.GET#_#%)
@@ -511,6 +515,7 @@ def $free_instr(REF.EQ) = {}
 def $free_instr(REF.TEST reftype) = $free_reftype(reftype)
 def $free_instr(REF.CAST reftype) = $free_reftype(reftype)
 def $free_instr(REF.FUNC funcidx) = $free_funcidx(funcidx)
+def $free_instr(REF.MEMORY memidx) = $free_memidx(memidx)
 def $free_instr(REF.I31) = {}
 
 def $free_instr(I31.GET sx) = {}

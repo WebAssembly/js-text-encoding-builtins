@@ -14,6 +14,7 @@ let f64_const n = Const (F64 n.it @@ n.at)
 let v128_const n = VecConst (V128 n.it @@ n.at)
 let ref_null t = RefNull t
 let ref_func x = RefFunc x
+let ref_memory x = RefMemory x
 
 let at_const = function
   | I32AT -> fun n -> i32_const (Convert.I32_.wrap_i64 n.it @@ n.at)

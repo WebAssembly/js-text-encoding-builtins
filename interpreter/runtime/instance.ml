@@ -34,24 +34,28 @@ and externinst =
 (* Reference types *)
 
 type Value.ref_ += FuncRef of funcinst
+type Value.ref_ += MemRef of memoryinst
 
 let () =
   let eq_ref' = !Value.eq_ref' in
   Value.eq_ref' := fun r1 r2 ->
     match r1, r2 with
     | FuncRef _, FuncRef _ -> failwith "eq_ref"
+    | MemRef _, MemRef _ -> failwith "eq_ref"
     | _, _ -> eq_ref' r1 r2
 
 let () =
   let type_of_ref' = !Value.type_of_ref' in
   Value.type_of_ref' := function
     | FuncRef f -> UseHT (Def (Func.type_of f))
+    | MemRef _ -> MemHT
     | r -> type_of_ref' r
 
 let () =
   let string_of_ref' = !Value.string_of_ref' in
   Value.string_of_ref' := function
     | FuncRef _ -> "func"
+    | MemRef _ -> "mem"
     | r -> string_of_ref' r
 
 

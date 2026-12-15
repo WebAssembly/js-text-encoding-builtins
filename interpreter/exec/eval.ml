@@ -633,6 +633,10 @@ let rec step (c : config) : config =
         let f = func c.frame.inst x in
         Ref (FuncRef f) :: vs', []
 
+      | RefMemory x, vs' ->
+        let m = memory c.frame.inst x in
+        Ref (MemRef m) :: vs', []
+
       | RefIsNull, Ref NullRef :: vs' ->
         value_of_bool true :: vs', []
 
