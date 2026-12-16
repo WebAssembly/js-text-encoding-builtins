@@ -20,6 +20,8 @@ let ref_ok =
   | [CaseV ("REF.HOST_ADDR", [ _ ])] -> CaseV ("REF", [ nonull; nullary "ANY"])
   (* exception *)
   | [CaseV ("REF.EXN_ADDR", [ _ ])] -> CaseV ("REF", [ nonull; nullary "EXN"])
+  (* memory *)
+  | [CaseV ("REF.MEM_ADDR", [ _ ])] -> CaseV ("REF", [ nonull; nullary "MEM"])
   (* array/func/struct addr *)
   | [CaseV (name, [ NumV (`Nat i) ])]
   when String.starts_with ~prefix:"REF." name && String.ends_with ~suffix:"_ADDR" name ->

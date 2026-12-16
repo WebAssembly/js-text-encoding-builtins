@@ -169,6 +169,10 @@ rule token = parse
       | "nofunc" -> NOFUNC
       | "funcref" -> FUNCREF
       | "nullfuncref" -> NULLFUNCREF
+      | "mem" -> MEM
+      | "nomem" -> NOMEM
+      | "memref" -> MEMREF
+      | "nullmemref" -> NULLMEMREF
       | "exn" -> EXN
       | "noexn" -> NOEXN
       | "exnref" -> EXNREF
@@ -325,6 +329,8 @@ rule token = parse
 
       | "ref.null" -> REF_NULL
       | "ref.func" -> REF_FUNC
+      | "ref.memory" -> REF_MEMORY
+      | "ref.mem" -> REF_MEM
       | "ref.struct" -> REF_STRUCT
       | "ref.array" -> REF_ARRAY
       | "ref.exn" -> REF_EXN

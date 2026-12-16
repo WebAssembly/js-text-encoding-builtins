@@ -304,6 +304,7 @@ grammar Tplaininstr_(I)/data : instr = ...
 grammar Tplaininstr_(I)/ref : instr = ...
   | "ref.null" ht:Theaptype_(I) => REF.NULL ht
   | "ref.func" x:Tfuncidx_(I) => REF.FUNC x
+  | "ref.memory" x:Tmemidx_(I) => REF.MEMORY x
   | "ref.is_null" => REF.IS_NULL
   | "ref.as_non_null" => REF.AS_NON_NULL
   | "ref.eq" => REF.EQ

@@ -116,6 +116,11 @@ The type ${:FUNC} denotes the common supertype of all :ref:`function types <synt
 Dually, the type ${:NOFUNC} denotes the common subtype of all :ref:`function types <syntax-functype>`, regardless of their concrete definition.
 This type has no values.
 
+The type ${:MEM} denotes the common supertype of all :ref:`memory references <syntax-ref.memory>`.
+This type has no concrete subtypes.
+Dually, the type ${:NOMEM} denotes the common subtype of all forms of memory references.
+This type has no values.
+
 The type ${:EXN} denotes the common supertype of all :ref:`exception references <syntax-ref.exn>`.
 This type has no concrete subtypes.
 Dually, the type ${:NOEXN} denotes the common subtype of all forms of exception references.
@@ -145,7 +150,7 @@ Their observable value range is limited to 31 bits.
    Since this type is to be reliably unboxed on all hardware platforms supported by WebAssembly,
    it cannot be wider than 32 bits minus the tag bit.
 
-   Although the types ${:NONE}, ${:NOFUNC}, ${:NOEXN}, and ${:NOEXTERN} are not inhabited by any values,
+   Although the types ${:NONE}, ${:NOFUNC}, ${:NOMEM}, ${:NOEXN}, and ${:NOEXTERN} are not inhabited by any values,
    they can be used to form the types of all null :ref:`references <syntax-reftype>` in their respective hierarchy.
    For example, ${:(REF NULL NOFUNC)} is the generic type of a null reference compatible with all function reference types.
 
@@ -188,6 +193,8 @@ Conventions
 
 * The reference type ${:$FUNCREF} is an abbreviation for ${reftype: (REF NULL FUNC)}.
 
+* The reference type ${:$MEMREF} is an abbreviation for ${reftype: (REF NULL MEM)}.
+
 * The reference type ${:$EXNREF} is an abbreviation for ${reftype: (REF NULL EXN)}.
 
 * The reference type ${:$EXTERNREF} is an abbreviation for ${reftype: (REF NULL EXTERN)}.
@@ -195,6 +202,8 @@ Conventions
 * The reference type ${:$NULLREF} is an abbreviation for ${reftype: (REF NULL NONE)}.
 
 * The reference type ${:$NULLFUNCREF} is an abbreviation for ${reftype: (REF NULL NOFUNC)}.
+
+* The reference type ${:$NULLMEMREF} is an abbreviation for ${reftype: (REF NULL NOMEM)}.
 
 * The reference type ${:$NULLEXNREF} is an abbreviation for ${reftype: (REF NULL NOEXN)}.
 

@@ -22,6 +22,7 @@ syntax consttype hint(desc "constant type") =
 syntax absheaptype/syn hint(desc "abstract heap type") =
   | ANY | EQ hint(macro "EQT") | I31 | STRUCT | ARRAY | NONE
   | FUNC hint(macro "FUNCT") | NOFUNC
+  | MEM hint(macro "MEMT") | NOMEM
   | EXN | NOEXN
   | EXTERN | NOEXTERN
   | ...
@@ -64,10 +65,12 @@ def $I31REF    : reftype hint(show I31REF)
 def $STRUCTREF : reftype hint(show STRUCTREF)
 def $ARRAYREF  : reftype hint(show ARRAYREF)
 def $FUNCREF   : reftype hint(show FUNCREF)
+def $MEMREF    : reftype hint(show MEMREF)
 def $EXNREF    : reftype hint(show EXNREF)
 def $EXTERNREF : reftype hint(show EXTERNREF)
 def $NULLREF   : reftype hint(show NULLREF)
 def $NULLFUNCREF : reftype hint(show NULLFUNCREF)
+def $NULLMEMREF  : reftype hint(show NULLMEMREF)
 def $NULLEXNREF  : reftype hint(show NULLEXNREF)
 def $NULLEXTERNREF : reftype hint(show NULLEXTERNREF)
 
@@ -77,10 +80,12 @@ def $I31REF    = (REF NULL I31)
 def $STRUCTREF = (REF NULL STRUCT)
 def $ARRAYREF  = (REF NULL ARRAY)
 def $FUNCREF   = (REF NULL FUNC)
+def $MEMREF    = (REF NULL MEM)
 def $EXNREF    = (REF NULL EXN)
 def $EXTERNREF = (REF NULL EXTERN)
 def $NULLREF   = (REF NULL NONE)
 def $NULLFUNCREF = (REF NULL NOFUNC)
+def $NULLMEMREF  = (REF NULL NOMEM)
 def $NULLEXNREF  = (REF NULL NOEXN)
 def $NULLEXTERNREF = (REF NULL NOEXTERN)
 

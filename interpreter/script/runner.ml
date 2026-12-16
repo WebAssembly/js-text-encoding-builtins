@@ -464,13 +464,14 @@ let assert_vec_pat v p =
 let assert_ref_pat r p =
   match p, r with
   | RefPat r', r -> Value.eq_ref r r'.it
-  | RefTypePat Types.AnyHT, Instance.FuncRef _ -> false
+  | RefTypePat Types.AnyHT, (Instance.FuncRef _ | Instance.MemRef _) -> false
   | RefTypePat Types.AnyHT, _
   | RefTypePat Types.EqHT, (I31.I31Ref _ | Aggr.StructRef _ | Aggr.ArrayRef _)
   | RefTypePat Types.I31HT, I31.I31Ref _
   | RefTypePat Types.StructHT, Aggr.StructRef _
   | RefTypePat Types.ArrayHT, Aggr.ArrayRef _ -> true
   | RefTypePat Types.FuncHT, Instance.FuncRef _
+  | RefTypePat Types.MemHT, Instance.MemRef _
   | RefTypePat Types.ExnHT, Exn.ExnRef _
   | RefTypePat Types.ExternHT, _ -> true
   | NullPat _, Value.NullRef -> true

@@ -767,6 +767,16 @@ $${rule-prose: Instr_ok/ref.func}
 $${rule: Instr_ok/ref.func}
 
 
+.. _valid-ref.memory:
+
+:math:`\REFMEMORY~x`
+....................
+
+$${rule-prose: Instr_ok/ref.memory}
+
+$${rule: Instr_ok/ref.memory}
+
+
 .. _valid-ref.is_null:
 
 :math:`\REFISNULL`

@@ -16,7 +16,8 @@ Category                                  Constructor                           
 (reserved)                                                                                       :math:`\hex{7A}` .. :math:`\hex{79}`
 :ref:`Packed type <syntax-packtype>`      |I8|                                                   :math:`\hex{78}` (-8 as |Bs7|)
 :ref:`Packed type <syntax-packtype>`      |I16|                                                  :math:`\hex{77}` (-9 as |Bs7|)
-(reserved)                                                                                       :math:`\hex{78}` .. :math:`\hex{75}`
+:ref:`Heap type <syntax-heaptype>`        |NOMEM|                                                :math:`\hex{76}` (-10 as |Bs7|)
+(reserved)                                                                                       :math:`\hex{75}`
 :ref:`Heap type <syntax-heaptype>`        |NOEXN|                                                :math:`\hex{74}` (-12 as |Bs7|)
 :ref:`Heap type <syntax-heaptype>`        |NOFUNC|                                               :math:`\hex{73}` (-13 as |Bs7|)
 :ref:`Heap type <syntax-heaptype>`        |NOEXTERN|                                             :math:`\hex{72}` (-14 as |Bs7|)
@@ -29,7 +30,9 @@ Category                                  Constructor                           
 :ref:`Heap type <syntax-heaptype>`        |STRUCT|                                               :math:`\hex{6B}` (-21 as |Bs7|)
 :ref:`Heap type <syntax-heaptype>`        |ARRAY|                                                :math:`\hex{6A}` (-22 as |Bs7|)
 :ref:`Heap type <syntax-heaptype>`        |EXN|                                                  :math:`\hex{69}` (-23 as |Bs7|)
-(reserved)                                                                                       :math:`\hex{68}` .. :math:`\hex{65}`
+(reserved)                                                                                       :math:`\hex{68}`
+:ref:`Heap type <syntax-heaptype>`        |MEMT|                                                 :math:`\hex{67}` (-25 as |Bs7|)
+(reserved)                                                                                       :math:`\hex{66}` .. :math:`\hex{65}`
 :ref:`Reference type <syntax-reftype>`    |REF|                                                  :math:`\hex{64}` (-28 as |Bs7|)
 :ref:`Reference type <syntax-reftype>`    |REF| |NULL|                                           :math:`\hex{63}` (-29 as |Bs7|)
 (reserved)                                                                                       :math:`\hex{62}` .. :math:`\hex{61}`

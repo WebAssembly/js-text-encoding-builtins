@@ -699,6 +699,13 @@ $${rule-prose: Step_read/ref.func}
 $${rule: Step_read/ref.func}
 
 
+.. _exec-ref.memory:
+
+$${rule-prose: Step_read/ref.memory}
+
+$${rule: Step_read/ref.memory}
+
+
 .. _exec-ref.is_null:
 
 $${rule-prose: Step_pure/ref.is_null}

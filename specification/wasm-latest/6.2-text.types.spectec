@@ -23,6 +23,8 @@ grammar Tabsheaptype : heaptype =
   | "none" => NONE
   | "func" => FUNC
   | "nofunc" => NOFUNC
+  | "mem" => MEM
+  | "nomem" => NOMEM
   | "exn" => EXN
   | "noexn" => NOEXN
   | "extern" => EXTERN
@@ -48,6 +50,8 @@ grammar Treftype_(I)/abbrev : reftype = ...
   | "nullref" == "(" "ref" "null" "none" ")"
   | "funcref" == "(" "ref" "null" "func" ")"
   | "nullfuncref" == "(" "ref" "null" "nofunc" ")"
+  | "memref" == "(" "ref" "null" "mem" ")"
+  | "nullmemref" == "(" "ref" "null" "nomem" ")"
   | "exnref" == "(" "ref" "null" "exn" ")"
   | "nullexnref" == "(" "ref" "null" "noexn" ")"
   | "externref" == "(" "ref" "null" "extern" ")"

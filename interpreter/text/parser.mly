@@ -284,8 +284,8 @@ let parse_annots (m : module_) : Custom.section list =
 %token<Types.packtype> PACKTYPE
 %token<V128.shape> VECSHAPE
 %token ANYREF NULLREF EQREF I31REF STRUCTREF ARRAYREF
-%token FUNCREF NULLFUNCREF EXNREF NULLEXNREF EXTERNREF NULLEXTERNREF
-%token ANY NONE EQ I31 REF NOFUNC EXN NOEXN EXTERN NOEXTERN NULL
+%token FUNCREF NULLFUNCREF MEMREF NULLMEMREF EXNREF NULLEXNREF EXTERNREF NULLEXTERNREF
+%token ANY NONE EQ I31 REF NOFUNC MEM NOMEM EXN NOEXN EXTERN NOEXTERN NULL
 %token MUT FIELD STRUCT ARRAY SUB FINAL REC
 %token UNREACHABLE NOP DROP SELECT
 %token BLOCK END IF THEN ELSE LOOP
@@ -303,7 +303,7 @@ let parse_annots (m : module_) : Custom.section list =
 %token<string> OFFSET_EQ_NAT ALIGN_EQ_NAT
 %token<string Source.phrase -> Ast.instr' * Value.num> CONST
 %token<Ast.instr'> UNARY BINARY TEST COMPARE CONVERT
-%token REF_NULL REF_FUNC REF_I31 REF_STRUCT REF_ARRAY REF_EXN REF_EXTERN REF_HOST
+%token REF_NULL REF_FUNC REF_MEMORY REF_MEM REF_I31 REF_STRUCT REF_ARRAY REF_EXN REF_EXTERN REF_HOST
 %token REF_EQ REF_IS_NULL REF_AS_NON_NULL REF_TEST REF_CAST
 %token<Ast.instr'> I31_GET
 %token<Ast.idx -> Ast.instr'> STRUCT_NEW ARRAY_NEW ARRAY_GET
@@ -372,6 +372,8 @@ heaptype :
   | ARRAY { fun c -> ArrayHT }
   | FUNC { fun c -> FuncHT }
   | NOFUNC { fun c -> NoFuncHT }
+  | MEM { fun c -> MemHT }
+  | NOMEM { fun c -> NoMemHT }
   | EXN { fun c -> ExnHT }
   | NOEXN { fun c -> NoExnHT }
   | EXTERN { fun c -> ExternHT }
@@ -388,6 +390,8 @@ reftype :
   | ARRAYREF { fun c -> (Null, ArrayHT) }  /* Sugar */
   | FUNCREF { fun c -> (Null, FuncHT) }  /* Sugar */
   | NULLFUNCREF { fun c -> (Null, NoFuncHT) }  /* Sugar */
+  | MEMREF { fun c -> (Null, MemHT) }  /* Sugar */
+  | NULLMEMREF { fun c -> (Null, NoMemHT) }  /* Sugar */
   | EXNREF { fun c -> (Null, ExnHT) }  /* Sugar */
   | NULLEXNREF { fun c -> (Null, NoExnHT) }  /* Sugar */
   | EXTERNREF { fun c -> (Null, ExternHT) }  /* Sugar */
@@ -616,6 +620,7 @@ plaininstr :
   | DATA_DROP idx { fun c -> data_drop ($2 c data) }
   | REF_NULL heaptype { fun c -> ref_null ($2 c) }
   | REF_FUNC idx { fun c -> ref_func ($2 c func) }
+  | REF_MEMORY idx { fun c -> ref_memory ($2 c memory) }
   | REF_IS_NULL { fun c -> ref_is_null }
   | REF_AS_NON_NULL { fun c -> ref_as_non_null }
   | REF_TEST reftype { fun c -> ref_test ($2 c) }
@@ -1528,6 +1533,7 @@ result :
   | LPAR REF_STRUCT RPAR { RefResult (RefTypePat StructHT) @@ $sloc }
   | LPAR REF_ARRAY RPAR { RefResult (RefTypePat ArrayHT) @@ $sloc }
   | LPAR REF_FUNC RPAR { RefResult (RefTypePat FuncHT) @@ $sloc }
+  | LPAR REF_MEM RPAR { RefResult (RefTypePat MemHT) @@ $sloc }
   | LPAR REF_EXN RPAR { RefResult (RefTypePat ExnHT) @@ $sloc }
   | LPAR REF_EXTERN RPAR { RefResult (RefTypePat ExternHT) @@ $sloc }
   | LPAR VEC_CONST VECSHAPE list(numpat) RPAR

@@ -182,6 +182,7 @@ let heaptype s =
     (fun s -> UseHT (typeuse s33 s));
     (fun s ->
       match s7 s with
+      | -0x0a -> NoMemHT
       | -0x0c -> NoExnHT
       | -0x0d -> NoFuncHT
       | -0x0e -> NoExternHT
@@ -194,6 +195,7 @@ let heaptype s =
       | -0x15 -> StructHT
       | -0x16 -> ArrayHT
       | -0x17 -> ExnHT
+      | -0x19 -> MemHT
       | _ -> error s pos "malformed heap type"
     )
   ] s
@@ -201,6 +203,7 @@ let heaptype s =
 let reftype s =
   let pos = pos s in
   match s7 s with
+  | -0x0a -> (Null, NoMemHT)
   | -0x0c -> (Null, NoExnHT)
   | -0x0d -> (Null, NoFuncHT)
   | -0x0e -> (Null, NoExternHT)
@@ -213,6 +216,7 @@ let reftype s =
   | -0x15 -> (Null, StructHT)
   | -0x16 -> (Null, ArrayHT)
   | -0x17 -> (Null, ExnHT)
+  | -0x19 -> (Null, MemHT)
   | -0x1c -> (NoNull, heaptype s)
   | -0x1d -> (Null, heaptype s)
   | _ -> error s pos "malformed reference type"
@@ -608,6 +612,7 @@ let rec instr s =
   | 0xd4 -> ref_as_non_null
   | 0xd5 -> let x = at idx s in br_on_null x
   | 0xd6 -> let x = at idx s in br_on_non_null x
+  | 0xd7 -> let x = at idx s in ref_memory x
 
   | 0xfb as b ->
     (match u32 s with

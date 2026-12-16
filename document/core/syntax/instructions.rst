@@ -228,6 +228,7 @@ The ${:DATA.DROP} instruction prevents further use of a passive data segment. Th
    pair: abstract syntax; instruction
 .. _syntax-ref.null:
 .. _syntax-ref.func:
+.. _syntax-ref.memory:
 .. _syntax-ref.is_null:
 .. _syntax-ref.as_non_null:
 .. _syntax-ref.eq:
@@ -240,9 +241,9 @@ Reference Instructions
 
 Instructions in this group are concerned with accessing :ref:`references <syntax-reftype>`.
 
-$${syntax: {instr/func instr/ref}}
+$${syntax: {instr/func instr/memref instr/ref}}
 
-The ${:REF.NULL} and ${:REF.FUNC} instructions produce a :ref:`null <syntax-nullref>` reference or a reference to a given function, respectively.
+The ${:REF.NULL}, ${:REF.FUNC}, and ${:REF.MEMORY} instructions produce a :ref:`null <syntax-nullref>` reference, a reference to a given function, or a reference to a given memory, respectively.
 
 The instruction ${:REF.IS_NULL} checks for null,
 while ${:REF.AS_NON_NULL} converts a :ref:`nullable <syntax-reftype>` to a non-null one, and :ref:`traps <trap>` if it encounters null.
